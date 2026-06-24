@@ -1,0 +1,27 @@
+<div class="modal-overlay" [class.open]="job" (click)="close()">
+  <div class="modal" *ngIf="job" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="close()" aria-label="Close">✕</button>
+    <h2>{{ job.title }}</h2>
+    <p style="color:var(--muted);margin-bottom:1rem">{{ job.company }} — {{ job.location }}</p>
+    <div class="modal-meta">
+      <span [class]="badgeClass(job.type)">{{ job.type }}</span>
+      <span class="badge" style="color:var(--muted);border:1px solid var(--border2)">{{ job.posted }}</span>
+    </div>
+
+    <p>{{ job.description }}</p>
+
+    <h3>Responsibilities</h3>
+    <ul>
+      <li *ngFor="let item of job.responsibilities">{{ item }}</li>
+    </ul>
+
+    <h3>Requirements</h3>
+    <ul>
+      <li *ngFor="let item of job.requirements">{{ item }}</li>
+    </ul>
+
+    <div style="margin-top:1.8rem">
+      <a class="btn btn-primary" [href]="job.applyLink" target="_blank" rel="noopener noreferrer">Apply Now</a>
+    </div>
+  </div>
+</div>

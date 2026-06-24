@@ -1,0 +1,91 @@
+<div class="page-hero" style="background-image:url('assets/Jobsearch1.png');background-size:cover;background-position:center;position:relative;">
+  <div style="position:absolute;inset:0;background:rgba(255,255,255,0.40);z-index:0"></div>
+  <div style="position:relative;z-index:1">
+  <p class="hero-eyebrow">Careers at Empzo</p>
+  <h1>Find your next <span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">opportunity</span></h1>
+  <p>Explore current openings across our consulting, technology, and staffing practice. New roles are added regularly.</p>
+</div>
+</div>
+
+
+<div class="section">
+
+  <!-- Filters -->
+  <div class="card" style="margin-bottom:2rem">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="search">Job Title or Company</label>
+        <input
+          type="text"
+          id="search"
+          placeholder="e.g. SAP, Developer, Empzo"
+          [(ngModel)]="searchTerm"
+        />
+      </div>
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input
+          type="text"
+          id="location"
+          placeholder="e.g. NJ, Remote"
+          [(ngModel)]="locationTerm"
+        />
+      </div>
+      <div class="form-group full">
+        <label for="type">Job Type</label>
+        <select id="type" [(ngModel)]="typeFilter">
+          <option value="">All Types</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Contract">Contract</option>
+          <option value="C2H">Contract to Hire</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <p class="section-label" style="margin-bottom:1rem">
+    {{ filteredJobs.length }} open role{{ filteredJobs.length === 1 ? '' : 's' }}
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Company</th>
+          <th>Location</th>
+          <th>Type</th>
+          <th>Posted</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let job of filteredJobs" (click)="openJob(job)" style="cursor:pointer">
+          <td>{{ job.title }}</td>
+          <td>{{ job.company }}</td>
+          <td>{{ job.location }}</td>
+          <td><span [class]="badgeClass(job.type)">{{ job.type }}</span></td>
+          <td style="color:var(--muted)">{{ job.posted }}</td>
+          <td><a class="btn btn-outline btn-sm" (click)="$event.stopPropagation(); openJob(job)">View</a></td>
+        </tr>
+        <tr *ngIf="filteredJobs.length === 0">
+          <td colspan="6" style="text-align:center;color:var(--muted);padding:2.5rem">
+            No roles match your search. Try adjusting your filters.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+  <div class="divider" style="margin:0rem 0"></div>
+
+<!-- CTA -->
+<div class="section" style="text-align:center;padding-bottom:6rem">
+  <h2 class="section-title">Don't see the right <span class="g">fit</span>?</h2>
+  <p style="color:var(--muted);max-width:460px;margin:0 auto 2.5rem;line-height:1.75">Send us your résumé and we'll reach out when a matching opportunity opens up.</p>
+  <a class="btn btn-primary" href="mailto:careers@empzo.com">Email your résumé</a>
+</div>
+
+<app-job-modal [job]="selectedJob" (closed)="closeJob()"></app-job-modal>

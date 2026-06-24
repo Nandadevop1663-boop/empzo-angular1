@@ -1,0 +1,95 @@
+<div class="page-hero" style="background-image:url('assets/contact us.jpg');background-size:cover;background-position:center;position:relative;">
+  <div style="position:absolute;inset:0;background:rgba(255,255,255,0.25);z-index:0"></div>
+  <div style="position:relative;z-index:1">
+  <p class="hero-eyebrow">Get in touch</p>
+  <h1>Let's start a <span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">conversation</span></h1>
+  <p>Tell us about your project, staffing need, or training requirement. Our team will respond within one business day.</p>
+</div>
+</div>
+
+<div class="section">
+
+  <div class="contact-offices">
+    <div class="office-card">
+      <p class="office-title">US Office</p>
+      <h3>EMPZO Inc.</h3>
+      <p>Basking Ridge, New Jersey</p>
+      <p style="margin-top:.8rem">📞 <a href="tel:+17329835592">+1 732 983 5592</a></p>
+      <p>✉️ <a href="mailto:info@empzo.com">info&#64;empzo.com</a></p>
+    </div>
+    <div class="office-card">
+      <p class="office-title">India Operations</p>
+      <h3>EMPZO Inc.</h3>
+      <p>India Operations</p>
+      <p style="margin-top:.8rem">✉️ <a href="mailto:info@empzo.com">info&#64;empzo.com</a></p>
+    </div>
+    <div class="office-card">
+      <p class="office-title">Careers</p>
+      <h3>Job Applications</h3>
+      <p>Submit your résumé directly to our talent team.</p>
+      <p style="margin-top:.8rem">✉️ <a href="mailto:careers@empzo.com">careers&#64;empzo.com</a></p>
+      <div style="margin-top:1rem">
+        <a class="btn btn-outline btn-sm" routerLink="/search-jobs">View Open Roles</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enquiry Form -->
+  <div class="card" style="max-width:760px;margin:0 auto">
+    <p class="section-label" style="margin-bottom:1rem">Enquiry Form</p>
+    <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:2rem">Send us a message</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" formControlName="fname" placeholder="Jane"/>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" formControlName="lname" placeholder="Smith"/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" formControlName="email" placeholder="jane@company.com"/>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" formControlName="phone" placeholder="+1 (555) 000-0000"/>
+        </div>
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input type="text" id="company" formControlName="company" placeholder="Your company name"/>
+        </div>
+        <div class="form-group">
+          <label for="interest">Area of Interest</label>
+          <select id="interest" formControlName="interest">
+            <option value="">Select one...</option>
+            <option>Consulting Services</option>
+            <option>Business Services</option>
+            <option>Technology Services</option>
+            <option>IT Staffing</option>
+            <option>Training</option>
+            <option>ERP Solutions</option>
+            <option>Data Management</option>
+            <option>Quality Assurance</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="message">Message</label>
+          <textarea id="message" formControlName="message" placeholder="Tell us about your project, requirement, or question..."></textarea>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [style.background]="submitted ? 'linear-gradient(135deg,#10b981,#059669)' : null"
+        >
+          {{ submitted ? 'Message sent ✓' : 'Send Message' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+</div>
